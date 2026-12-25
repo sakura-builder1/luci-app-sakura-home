@@ -17,7 +17,7 @@ include $(TOPDIR)/feeds/luci/luci.mk
 #
 #   bandix  —— 首页「流量使用情况」卡片的数据源（每设备 日/周/月 滚动累计）
 #              未安装 → 该卡片直接提示「未安装 bandix 插件」
-#              安装   → opkg install bandix
+#              安装   → opkg install bandix（25.12：apk add bandix）
 #   docker  —— Docker 容器卡片
 #              未安装 → 该卡片提示「Docker 服务未运行」
 #

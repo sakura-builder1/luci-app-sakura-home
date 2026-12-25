@@ -37,7 +37,8 @@
 make package/luci-app-sakura-home/compile V=s
 
 # 安装
-opkg install luci-app-sakura-home_*.ipk
+opkg install luci-app-sakura-home_*.ipk                # OpenWrt ≤ 24.10
+apk add --allow-untrusted luci-app-sakura-home_*.apk   # OpenWrt ≥ 25.12
 ```
 
 或把源码放进 `package/` 后 `make menuconfig` 勾选：

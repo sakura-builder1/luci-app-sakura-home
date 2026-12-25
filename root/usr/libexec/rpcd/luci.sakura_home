@@ -155,6 +155,15 @@ function bandix_probe() {
 		let stt = rf('/usr/lib/opkg/status');
 		if (stt && match(stt, /Package:\s*bandix\b/)) r.bin = true;
 	} catch (e) { }
+	/* OpenWrt 25.12+ 改用 apk：已安装数据库在 /lib/apk/db/installed（每段以 P:包名 开头）*/
+	try {
+		let adb = rf('/lib/apk/db/installed');
+		if (adb) {
+			for (let ln in split(adb, '\n')) {
+				if (ln == 'P:bandix') { r.bin = true; break; }
+			}
+		}
+	} catch (e) { }
 	/* API 是否在监听 8686(0x21EE) ✓ 读 /proc/net/tcp，杜绝 popen */
 	let tcp = sstr(rf('/proc/net/tcp')) + sstr(rf('/proc/net/tcp6'));
 	if (match(tcp, /:21EE\s/) || match(tcp, /:21ee\s/)) r.api_up = true;
